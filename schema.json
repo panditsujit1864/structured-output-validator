@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SupportTicket",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "category",
+    "priority",
+    "summary",
+    "needs_human"
+  ],
+  "properties": {
+    "category": {
+      "type": "string",
+      "enum": [
+        "billing",
+        "technical",
+        "account",
+        "general"
+      ]
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 200
+    },
+    "needs_human": {
+      "type": "boolean"
+    }
+  }
+}
